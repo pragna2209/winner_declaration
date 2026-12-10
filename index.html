@@ -2,6 +2,7 @@
 <html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dicee</title>
     <link rel="stylesheet" href="styles.css" />
     <link
@@ -11,20 +12,44 @@
   </head>
   <body>
     <div class="container">
-      <h1>Refresh Me</h1>
+      <h1 id="result-heading">Click Roll to Play!</h1>
 
-      <div class="dice">
-        <p>Player 1</p>
-        <img class="img1" src="images/dice6.png" />
+      <!-- Scoreboard -->
+      <div class="scoreboard">
+        <div class="score-box">
+          <span id="p1-score-name">Player 1</span>: <strong id="p1-score">0</strong>
+        </div>
+        <div class="score-box">
+          Draws: <strong id="draw-score">0</strong>
+        </div>
+        <div class="score-box">
+          <span id="p2-score-name">Player 2</span>: <strong id="p2-score">0</strong>
+        </div>
       </div>
 
-      <div class="dice">
-        <p>Player 2</p>
-        <img class="img2" src="images/dice6.png" />
+      <!-- Dice Area -->
+      <div class="dice-wrapper">
+        <div class="dice">
+          <p id="p1-name" contenteditable="true" title="Click to edit name">Player 1</p>
+          <img class="img1" src="images/dice6.png" alt="Player 1 Dice" />
+        </div>
+
+        <div class="dice">
+          <p id="p2-name" contenteditable="true" title="Click to edit name">Player 2</p>
+          <img class="img2" src="images/dice6.png" alt="Player 2 Dice" />
+        </div>
       </div>
+
+      <!-- Controls -->
+      <div class="controls">
+        <button id="roll-btn" class="btn primary-btn">🎲 Roll Dice</button>
+        <button id="reset-btn" class="btn secondary-btn">Reset Scores</button>
+      </div>
+      <p class="hint">Tip: Click a player's name to edit it, or press <strong>Spacebar</strong> to roll.</p>
     </div>
 
     <footer>www 🎲 App Brewery 🎲 com</footer>
+
     <script src="index.js" charset="utf-8"></script>
   </body>
 </html>
