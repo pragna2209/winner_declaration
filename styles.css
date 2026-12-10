@@ -1,24 +1,33 @@
 .container {
-  width: 70%;
+  width: 85%;
+  max-width: 900px;
   margin: auto;
   text-align: center;
+}
+
+.dice-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
 }
 
 .dice {
   text-align: center;
   display: inline-block;
-
 }
 
 body {
   background-color: #393E46;
+  margin: 0;
+  padding: 20px;
 }
 
 h1 {
-  margin: 20px;
+  margin: 20px 0;
   font-family: 'Lobster', cursive;
   text-shadow: 5px 0 #232931;
-  font-size: 4rem;
+  font-size: 5.5rem;
   color: #4ECCA3;
 }
 
@@ -26,16 +35,133 @@ p {
   font-size: 2rem;
   color: #4ECCA3;
   font-family: 'Indie Flower', cursive;
+  margin-bottom: 15px;
+}
+
+/* Editable Player Names */
+p[contenteditable="true"] {
+  border-bottom: 2px dashed transparent;
+  padding: 2px 8px;
+  border-radius: 6px;
+  transition: border-color 0.2s, background-color 0.2s;
+  cursor: text;
+}
+
+p[contenteditable="true"]:hover,
+p[contenteditable="true"]:focus {
+  border-bottom: 2px dashed #4ECCA3;
+  background-color: rgba(78, 204, 163, 0.1);
+  outline: none;
 }
 
 img {
-  width: 80%;
+  width: 220px;
+  max-width: 80%;
+}
+
+/* Scoreboard */
+.scoreboard {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 25px;
+  font-family: 'Indie Flower', cursive;
+  font-size: 1.5rem;
+  color: #EEEEEE;
+}
+
+.score-box {
+  background-color: #232931;
+  padding: 8px 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.score-box strong {
+  color: #4ECCA3;
+}
+
+/* Buttons */
+.controls {
+  margin-top: 35px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.btn {
+  font-family: 'Indie Flower', cursive;
+  font-size: 1.6rem;
+  font-weight: bold;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.1s, background-color 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.primary-btn {
+  background-color: #4ECCA3;
+  color: #232931;
+  box-shadow: 0 4px 0 #2e8b6d;
+}
+
+.primary-btn:hover {
+  background-color: #5fe0b5;
+}
+
+.secondary-btn {
+  background-color: #232931;
+  color: #EEEEEE;
+  box-shadow: 0 4px 0 #161a1f;
+}
+
+.secondary-btn:hover {
+  background-color: #2d343e;
+}
+
+.hint {
+  font-size: 1.1rem;
+  color: #AAAAAA;
+  margin-top: 15px;
+}
+
+/* Dice Shake Animation */
+@keyframes shake {
+  0% { transform: rotate(0deg) scale(1); }
+  20% { transform: rotate(-15deg) scale(1.05); }
+  40% { transform: rotate(15deg) scale(1.05); }
+  60% { transform: rotate(-10deg) scale(1.05); }
+  80% { transform: rotate(10deg) scale(1.05); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+.rolling {
+  animation: shake 0.4s ease-in-out;
 }
 
 footer {
-  margin-top: 5%;
+  margin-top: 40px;
   color: #EEEEEE;
   text-align: center;
   font-family: 'Indie Flower', cursive;
+}
 
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 3.5rem;
+  }
+  img {
+    width: 150px;
+  }
+  .scoreboard {
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+  }
 }
